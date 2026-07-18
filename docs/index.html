@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuantumManga — Download</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Courier New", monospace;
+    background: #0d0a1e;
+    color: #e8e0ff;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100%;
+    background-image:
+      radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+      radial-gradient(1px 1px at 130px 80px, #b388ff, transparent),
+      radial-gradient(1px 1px at 220px 150px, #fff, transparent),
+      radial-gradient(2px 2px at 320px 60px, #00bcd4, transparent),
+      radial-gradient(1px 1px at 400px 190px, #fff, transparent),
+      radial-gradient(1px 1px at 480px 110px, #e040fb, transparent),
+      radial-gradient(2px 2px at 550px 40px, #fff, transparent);
+    background-size: 600px 240px;
+    background-repeat: repeat;
+  }
+  .wrap { max-width: 680px; padding: 48px 20px 80px; width: 100%; }
+  h1 {
+    font-size: clamp(28px, 7vw, 48px);
+    letter-spacing: 3px;
+    text-align: center;
+    color: #00e5d0;
+    text-shadow: 3px 3px 0 #14304a, 6px 6px 0 rgba(0,0,0,.5);
+    margin-bottom: 6px;
+    image-rendering: pixelated;
+  }
+  h1 span { color: #ffffff; }
+  .tag {
+    text-align: center;
+    color: #9a90c0;
+    margin-bottom: 40px;
+    font-size: 15px;
+  }
+  .frame {
+    border: 4px solid #2e7057;
+    outline: 4px solid #14052a;
+    background: rgba(20, 10, 40, .75);
+    padding: 28px 22px;
+    position: relative;
+    box-shadow: 0 0 40px rgba(0, 229, 208, .12);
+  }
+  .frame::before, .frame::after {
+    content: ""; position: absolute; width: 12px; height: 12px; background: #6dbb92;
+  }
+  .frame::before { top: -8px; left: -8px; }
+  .frame::after { bottom: -8px; right: -8px; }
+  .btn {
+    display: block;
+    text-align: center;
+    background: #1db954;
+    color: #06210f;
+    border: 4px solid #0a5c28;
+    padding: 18px 20px;
+    font-size: 20px;
+    font-weight: bold;
+    font-family: inherit;
+    letter-spacing: 2px;
+    text-decoration: none;
+    margin: 0 auto 14px;
+    max-width: 420px;
+    box-shadow: 0 6px 0 #0a5c28;
+    transition: transform .06s, box-shadow .06s;
+  }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #0a5c28; }
+  .btn:hover { background: #25d366; }
+  .sub { text-align: center; color: #9a90c0; font-size: 13px; margin-bottom: 30px; }
+  .sub a { color: #00bcd4; }
+  h2 { color: #ffd700; font-size: 17px; margin: 26px 0 10px; letter-spacing: 1px; }
+  ol, ul { margin-left: 22px; line-height: 1.9; font-size: 15px; }
+  li b { color: #b388ff; }
+  .sites { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip {
+    border: 2px solid #4a3a6a; padding: 5px 10px; font-size: 13px; color: #d8c8f0;
+    background: rgba(40, 20, 70, .6);
+  }
+  .bee { position: fixed; font-size: 18px; animation: fly 14s linear infinite; pointer-events: none; }
+  @keyframes fly {
+    0%   { transform: translate(-40px, 18vh) }
+    25%  { transform: translate(28vw, 30vh) }
+    50%  { transform: translate(60vw, 12vh) }
+    75%  { transform: translate(85vw, 26vh) }
+    100% { transform: translate(105vw, 15vh) }
+  }
+  footer { margin-top: 34px; text-align: center; color: #5a4a7a; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="bee">🐝</div>
+<div class="wrap">
+  <h1>QUANTUM<span>MANGA</span></h1>
+  <p class="tag">manga &amp; light novels in one app — with a living pixel-art menu</p>
+
+  <div class="frame">
+    <a class="btn" id="dl" href="#">▼ DOWNLOAD APK</a>
+    <p class="sub">Android 7.0+ · free · <a id="rel" href="#">all versions &amp; release notes</a></p>
+
+    <h2>HOW TO INSTALL</h2>
+    <ol>
+      <li>Tap <b>Download APK</b> above</li>
+      <li>Open the downloaded <b>QuantumManga.apk</b></li>
+      <li>If asked, allow your browser to <b>install unknown apps</b> (one-time)</li>
+      <li>Tap <b>Install</b> — done. Open it and pick a site from the drawer</li>
+    </ol>
+
+    <h2>WHAT'S INSIDE</h2>
+    <ul>
+      <li>7 themed pixel-art worlds — swinging lanterns, swimming fish, buzzing bees, sloshing waves, god rays</li>
+      <li>Built-in ad &amp; popup blocking</li>
+      <li>Eye-comfort screen filters and text zoom</li>
+    </ul>
+
+    <h2>READS</h2>
+    <div class="sites">
+      <span class="chip">MangaFire</span><span class="chip">MangaDex</span>
+      <span class="chip">NovelUpdates</span><span class="chip">Novelous</span>
+      <span class="chip">RoyalRoad</span><span class="chip">HoneyFeed</span>
+      <span class="chip">Archive of Our Own</span>
+    </div>
+  </div>
+
+  <footer>made with ♥ and far too many pixels</footer>
+</div>
+<script>
+  // Works for any fork: derive the GitHub release URL from the Pages URL.
+  var user = location.hostname.split(".")[0];
+  var repo = location.pathname.split("/")[1] || "QuantumManga";
+  var base = "https://github.com/" + user + "/" + repo + "/releases";
+  document.getElementById("dl").href = base + "/latest/download/QuantumManga.apk";
+  document.getElementById("rel").href = base;
+</script>
+</body>
+</html>

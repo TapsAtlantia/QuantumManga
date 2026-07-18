@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- QuantumManga palette -->
+    <color name="bg_deep">#0D1117</color>
+    <color name="bg_card">#1C2333</color>
+    <color name="border_card">#252D3F</color>
+
+    <color name="accent_teal">#2DD4BF</color>
+    <color name="accent_violet">#A78BFA</color>
+    <color name="accent_cyan">#22D3EE</color>
+    <color name="accent_rose">#FB7185</color>
+    <color name="accent_emerald">#34D399</color>
+    <color name="accent_amber">#FBBF24</color>
+    <color name="accent_orange">#FB923C</color>
+
+    <color name="text_primary">#F0F6FC</color>
+    <color name="text_secondary">#B1BAC4</color>
+    <color name="text_muted">#6E7681</color>
+    <color name="danger">#F87171</color>
+</resources>

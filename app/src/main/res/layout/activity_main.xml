@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    tools:context=".MainActivity">
+
+    <!-- Main WebView -->
+    <WebView
+        android:id="@+id/webView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scrollbars="none" />
+
+    <!-- Color overlay for eye comfort / blue light filters -->
+    <View
+        android:id="@+id/colorOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/transparent"
+        android:clickable="false"
+        android:focusable="false"
+        android:visibility="gone" />
+
+    <!-- Drawer Handle — sleek gradient tab on right edge -->
+    <View
+        android:id="@+id/menuHandle"
+        android:layout_width="22dp"
+        android:layout_height="48dp"
+        android:layout_gravity="end|center_vertical"
+        android:background="@drawable/drawer_handle_bg"
+        android:elevation="4dp"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <!-- Back Button (top-left corner, unchanged) -->
+    <ImageButton
+        android:id="@+id/btnBack"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="top|start"
+        android:layout_marginTop="8dp"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/menu_button_bg"
+        android:src="@drawable/ic_previous"
+        android:padding="8dp"
+        android:alpha="0.6"
+        android:contentDescription="Back" />
+
+    <!-- ============ DRAWER MENU ============ -->
+    <FrameLayout
+        android:id="@+id/dropdownMenu"
+        android:layout_width="284dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:background="@drawable/menu_background"
+        android:elevation="12dp"
+        android:translationX="284dp"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <!-- Parallax pixel art vista — sits BEHIND the menu text -->
+        <com.example.quantummanga.PixelBackView
+            android:id="@+id/pixelBack"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clickable="false"
+            android:focusable="false" />
+
+        <ScrollView
+            android:id="@+id/drawerScroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scrollbars="none"
+            android:fillViewport="false">
+
+            <LinearLayout
+                android:id="@+id/drawerContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="14dp"
+                android:paddingTop="20dp"
+                android:paddingBottom="28dp">
+
+            <!-- ======== HEADER ======== -->
+            <LinearLayout
+                android:id="@+id/drawerHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="@drawable/drawer_header_bg"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="14dp"
+                android:gravity="center_vertical">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/headerLine1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="QUANTUM"
+                        android:textColor="@color/accent_teal"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.12"
+                        android:fontFamily="sans-serif-medium"
+                        android:includeFontPadding="false" />
+
+                    <TextView
+                        android:id="@+id/headerLine2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="MANGA"
+                        android:textColor="@color/text_primary"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.12"
+                        android:fontFamily="sans-serif-medium"
+                        android:includeFontPadding="false"
+                        android:layout_marginTop="-2dp" />
+
+                </LinearLayout>
+
+                <!-- Close Button -->
+                <TextView
+                    android:id="@+id/btnCloseMenu"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:background="@drawable/close_button_ripple"
+                    android:text="✕"
+                    android:textColor="@color/danger"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+            </LinearLayout>
+
+            <!-- ======== BROWSE CARD ======== -->
+            <LinearLayout
+                android:id="@+id/cardBrowse"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical"
+                android:background="@drawable/section_card_bg"
+                android:paddingVertical="6dp"
+                android:paddingHorizontal="4dp">
+
+                <!-- MANGA -->
+                <TextView
+                    style="@style/MenuSectionHeader"
+                    android:tag="section_header"
+                    android:text="MANGA" />
+
+                <TextView
+                    android:id="@+id/siteMangaFire"
+                    style="@style/MenuItemStyle"
+                    android:text="MangaFire" />
+
+                <TextView
+                    android:id="@+id/siteMangaDex"
+                    style="@style/MenuItemStyle"
+                    android:text="MangaDex" />
+
+                <View style="@style/MenuDivider" android:tag="divider" />
+
+                <!-- LIGHT NOVELS -->
+                <TextView
+                    style="@style/MenuSectionHeader"
+                    android:tag="section_header"
+                    android:text="LIGHT NOVELS" />
+
+                <TextView
+                    android:id="@+id/siteNovelUpdates"
+                    style="@style/MenuItemStyle"
+                    android:text="NovelUpdates" />
+
+                <TextView
+                    android:id="@+id/siteNovelous"
+                    style="@style/MenuItemStyle"
+                    android:text="Novelous" />
+
+                <View style="@style/MenuDivider" android:tag="divider" />
+
+                <!-- WEB NOVELS -->
+                <TextView
+                    style="@style/MenuSectionHeader"
+                    android:tag="section_header"
+                    android:text="WEB NOVELS" />
+
+                <TextView
+                    android:id="@+id/siteRoyalRoad"
+                    style="@style/MenuItemStyle"
+                    android:text="RoyalRoad" />
+
+                <TextView
+                    android:id="@+id/siteHoneyFeed"
+                    style="@style/MenuItemStyle"
+                    android:text="HoneyFeed" />
+
+                <View style="@style/MenuDivider" android:tag="divider" />
+
+                <!-- READING & FANFIC -->
+                <TextView
+                    style="@style/MenuSectionHeader"
+                    android:tag="section_header"
+                    android:text="READING &amp; FANFIC" />
+
+                <TextView
+                    android:id="@+id/siteAO3"
+                    style="@style/MenuItemStyle"
+                    android:text="Archive of Our Own" />
+
+            </LinearLayout>
+
+            <!-- ======== DISPLAY CARD ======== -->
+            <LinearLayout
+                android:id="@+id/cardDisplay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical"
+                android:background="@drawable/section_card_bg"
+                android:paddingVertical="6dp"
+                android:paddingHorizontal="4dp">
+
+                <!-- SCREEN FILTERS -->
+                <TextView
+                    style="@style/MenuSectionHeader"
+                    android:tag="section_header"
+                    android:text="SCREEN FILTERS" />
+
+                <TextView android:id="@+id/filterNone" style="@style/MenuItemStyle" android:text="None (Default)" />
+                <TextView android:id="@+id/filterEyeComfort" style="@style/MenuItemStyle" android:text="Eye Comfort (Light)" />
+                <TextView android:id="@+id/filterEyeComfortStrong" style="@style/MenuItemStyle" android:text="Eye Comfort (Strong)" />
+                <TextView android:id="@+id/filterStayAwake" style="@style/MenuItemStyle" android:text="Stay Awake (Blue)" />
+                <TextView android:id="@+id/filterDarkMode" style="@style/MenuItemStyle" android:text="Extra Dark" />
+                <TextView android:id="@+id/filterSepia" style="@style/MenuItemStyle" android:text="Sepia (Reading)" />
+                <TextView android:id="@+id/filterGrayscale" style="@style/MenuItemStyle" android:text="Grayscale" />
+
+                <View style="@style/MenuDivider" android:tag="divider" />
+
+                <!-- TEXT SIZE -->
+                <TextView
+                    style="@style/MenuSectionHeader"
+                    android:tag="section_header"
+                    android:text="TEXT SIZE" />
+
+                <TextView android:id="@+id/btnZoomIn" style="@style/MenuItemStyle" android:text="Zoom In (+)" />
+                <TextView android:id="@+id/btnZoomOut" style="@style/MenuItemStyle" android:text="Zoom Out (-)" />
+                <TextView android:id="@+id/btnZoomReset" style="@style/MenuItemStyle" android:text="Reset Zoom" />
+
+            </LinearLayout>
+
+            <!-- ======== ACTIONS CARD ======== -->
+            <LinearLayout
+                android:id="@+id/cardActions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical"
+                android:background="@drawable/section_card_bg"
+                android:paddingVertical="6dp"
+                android:paddingHorizontal="4dp">
+
+                <TextView
+                    style="@style/MenuSectionHeader"
+                    android:tag="section_header"
+                    android:text="ACTIONS" />
+
+                <TextView android:id="@+id/btnHome" style="@style/MenuItemStyle" android:text="Go to Home" />
+                <TextView android:id="@+id/btnRefresh" style="@style/MenuItemStyle" android:text="Refresh Page" />
+
+            </LinearLayout>
+
+            </LinearLayout>
+
+        </ScrollView>
+
+        <!-- Pixel art overlay — drawn on top of drawer content -->
+        <com.example.quantummanga.PixelArtView
+            android:id="@+id/pixelArt"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="-60dp"
+            android:layout_marginTop="-30dp"
+            android:layout_marginBottom="-30dp"
+            android:clickable="false"
+            android:focusable="false" />
+
+    </FrameLayout>
+
+</FrameLayout>
