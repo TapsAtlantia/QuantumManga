@@ -2,414 +2,44 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>QuantumManga — Download</title>
-<meta name="description" content="Manga & light-novel reader for Android with a living pixel-art drawer. Free APK download.">
-<meta name="theme-color" content="#0d0a1e">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuantumManga — moved to Quantum Apps</title>
+<link rel="canonical" href="https://tapsatlantia.github.io/#manga">
+<meta http-equiv="refresh" content="0; url=https://tapsatlantia.github.io/#manga">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/favicon.png">
-<meta property="og:title" content="QuantumManga">
-<meta property="og:description" content="Manga & light novels in one app — with a living pixel-art world inside. Free for Android.">
-<meta property="og:image" content="https://tapsatlantia.github.io/QuantumManga/assets/og.png">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
 <style>
-:root {
-  --ink: #0d0a1e;
-  --deep: #14052a;
-  --teal: #00e5d0;
-  --gold: #ffd700;
-  --lav: #b388ff;
-  --violet: #7c4dff;
-  --text: #e8e0ff;
-  --dim: #9a90c0;
-  --green: #1db954;
-  --green-dk: #0a5c28;
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: "Courier New", ui-monospace, monospace;
-  background: var(--ink);
-  color: var(--text);
-  overflow-x: hidden;
-}
-.px { image-rendering: pixelated; image-rendering: crisp-edges; }
-section { position: relative; overflow: hidden; }
-h2 {
-  font-size: clamp(20px, 5.5vw, 30px);
-  letter-spacing: 3px;
-  text-align: center;
-  color: var(--gold);
-  text-shadow: 2px 2px 0 #4a2c00, 4px 4px 0 rgba(0,0,0,.55);
-  margin-bottom: 8px;
-}
-.sub { text-align: center; color: var(--dim); font-size: 14px; margin-bottom: 30px; }
-
-/* ============================= HERO ============================= */
-#hero {
-  min-height: 100vh; min-height: 100svh;
-  display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(#06020f 0%, #120a2e 34%, #241145 62%, #391a5e 86%, #241145 100%);
-}
-.layer { position: absolute; inset: -20% 0; pointer-events: none; will-change: transform; }
-#stars1 { background: url(assets/stars_far.png); background-size: 160px; animation: drift 240s linear infinite; }
-#stars2 { background: url(assets/stars_near.png); background-size: 200px; animation: drift 150s linear infinite reverse, twinkle 7s ease-in-out infinite; }
-@keyframes drift { to { background-position: 400px 200px; } }
-@keyframes twinkle { 0%,100% { opacity: 1; } 50% { opacity: .65; } }
-#nebula {
-  background:
-    radial-gradient(42vmax 30vmax at 18% 30%, rgba(224,64,251,.16), transparent 60%),
-    radial-gradient(36vmax 26vmax at 82% 62%, rgba(0,188,212,.13), transparent 60%),
-    radial-gradient(30vmax 30vmax at 60% 15%, rgba(124,77,255,.18), transparent 65%);
-}
-#moon {
-  position: absolute; top: 7vh; right: 8vw; width: 108px; height: 108px;
-  background: url(assets/moon.png); background-size: 100%;
-  animation: bob 9s ease-in-out infinite; will-change: transform;
-}
-.ridge { position: absolute; left: -5%; right: -5%; bottom: 0; background-repeat: repeat-x; will-change: transform; }
-#ridgeFar  { height: 180px; background-image: url(assets/ridge_far.png);  background-size: 640px 180px; opacity: .9; }
-#ridgeNear { height: 140px; background-image: url(assets/ridge_near.png); background-size: 640px 140px; }
-
-/* floating crystal shards — the app's own sprite */
-.shard {
-  position: absolute; background: url(assets/enchant_spr_shard.png) no-repeat; background-size: 100% 100%;
-  width: 36px; height: 60px; filter: drop-shadow(0 0 8px rgba(179,136,255,.6));
-  animation: bob 6s ease-in-out infinite; will-change: transform;
-}
-@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
-
-/* spinning rune from the app */
-.rune {
-  --s: 4; position: absolute; left: 50%; top: 12vh; margin-left: calc(-7px * var(--s));
-  width: calc(14px * var(--s)); height: calc(14px * var(--s));
-  background: url(assets/enchant_anim_rune.png); background-size: calc(56px * var(--s)) 100%;
-  animation: rune-f 1.6s steps(4) infinite, glowpulse 4s ease-in-out infinite;
-  opacity: .8;
-}
-@keyframes rune-f { to { background-position-x: calc(-56px * var(--s)); } }
-@keyframes glowpulse { 0%,100% { filter: drop-shadow(0 0 4px rgba(0,229,208,.5)); } 50% { filter: drop-shadow(0 0 14px rgba(0,229,208,.9)); } }
-
-.hero-inner { position: relative; text-align: center; padding: 24px; z-index: 2; }
-h1 {
-  font-size: clamp(34px, 9.5vw, 64px); letter-spacing: 3px; line-height: 1.05;
-  color: var(--teal);
-  text-shadow: 3px 3px 0 #14304a, 6px 6px 0 rgba(0,0,0,.5);
-}
-h1 span { color: #fff; }
-.tag { color: var(--dim); font-size: clamp(13px, 3.6vw, 16px); margin: 10px 0 26px; }
-
-.island-stack { position: relative; display: inline-block; margin-top: 8px; }
-.island {
-  display: block; width: clamp(240px, 70vw, 330px); height: auto;
-  animation: bob 7s ease-in-out infinite; filter: drop-shadow(0 18px 22px rgba(0,0,0,.5));
-}
-.btn {
-  position: absolute; left: 50%; top: 0; transform: translate(-50%, -68%);
-  display: inline-block; white-space: nowrap;
-  background: var(--green); color: #06210f;
-  border: 4px solid var(--green-dk);
-  padding: 15px 26px; font-size: clamp(16px, 4.5vw, 20px); font-weight: bold;
-  font-family: inherit; letter-spacing: 2px; text-decoration: none;
-  box-shadow: 0 6px 0 var(--green-dk), 0 10px 24px rgba(0,0,0,.45);
-  animation: bob 7s ease-in-out infinite;
-}
-.btn:hover { background: #25d366; }
-.btn:active { transform: translate(-50%, -60%); box-shadow: 0 2px 0 var(--green-dk); }
-.btn.inline { position: static; transform: none; animation: none; box-shadow: 0 6px 0 var(--green-dk); }
-.btn.inline:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--green-dk); }
-.meta { margin-top: 14px; color: var(--dim); font-size: 13px; }
-.meta a { color: var(--teal); }
-
-.hint { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 2; }
-.chev { width: 14px; height: 14px; border-right: 4px solid var(--teal); border-bottom: 4px solid var(--teal); transform: rotate(45deg); animation: dip 1.6s ease-in-out infinite; }
-@keyframes dip { 0%,100% { transform: rotate(45deg) translate(0,0); opacity: .5; } 50% { transform: rotate(45deg) translate(6px,6px); opacity: 1; } }
-
-.fly { position: absolute; border-radius: 0; pointer-events: none; will-change: transform, opacity; }
-
-/* ============================= WORLDS ============================= */
-#worlds { background: linear-gradient(#241145, #0d0a1e 30%, #0d0a1e); padding: 70px 18px 60px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 18px; max-width: 860px; margin: 0 auto; }
-.card { position: relative; border: 3px solid #4a3a6a; outline: 3px solid var(--deep); background: #000; }
-.card::before, .card::after { content: ""; position: absolute; width: 9px; height: 9px; background: #6dbb92; z-index: 3; }
-.card::before { top: -6px; left: -6px; } .card::after { bottom: -6px; right: -6px; }
-.scene { position: relative; height: 150px; overflow: hidden; background-size: cover; background-position: center 20%; }
-.scene::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 26px rgba(0,0,0,.55); }
-.label { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 10px; background: rgba(13,6,24,.94); border-top: 3px solid #4a3a6a; }
-.label b { font-size: 14px; letter-spacing: 1px; }
-.label small { color: var(--dim); font-size: 11px; }
-
-/* per-world sprite actors (the app's real film strips) */
-.actor { position: absolute; background-repeat: no-repeat; z-index: 2; }
-.flame { --s: 3; width: calc(12px*var(--s)); height: calc(16px*var(--s)); background-image: url(assets/fire_anim_flame.png); background-size: calc(48px*var(--s)) 100%; animation: fl 0.5s steps(4) infinite; left: 10px; bottom: 6px; }
-@keyframes fl { to { background-position-x: calc(-48px*var(--s)); } }
-.flame.r { left: auto; right: 10px; animation-duration: .42s; }
-.fish { --s: 3; width: calc(14px*var(--s)); height: calc(8px*var(--s)); background-image: url(assets/ocean_anim_fish.png); background-size: calc(28px*var(--s)) 100%; animation: fishflap .5s steps(2) infinite, swim 9s linear infinite; top: 44%; }
-@keyframes fishflap { to { background-position-x: calc(-28px*var(--s)); } }
-@keyframes swim { 0% { left: -46px; } 100% { left: 105%; } }
-.jelly { --s: 2.4; width: calc(12px*var(--s)); height: calc(16px*var(--s)); background-image: url(assets/ocean_spr_jelly.png); background-size: 100% 100%; right: 12px; top: 14px; animation: bob 5s ease-in-out infinite; }
-.gear { --s: 3; width: calc(22px*var(--s)); height: calc(22px*var(--s)); background-image: url(assets/grimoire_anim_gear.png); background-size: calc(88px*var(--s)) 100%; animation: gearturn .9s steps(4) infinite; right: 8px; bottom: 8px; }
-@keyframes gearturn { to { background-position-x: calc(-88px*var(--s)); } }
-.gear.small { --s: 2; right: 66px; bottom: 30px; animation-duration: 1.3s; animation-direction: reverse; }
-.runecard { --s: 3; width: calc(14px*var(--s)); height: calc(14px*var(--s)); background-image: url(assets/enchant_anim_rune.png); background-size: calc(56px*var(--s)) 100%; animation: rune-f 1.4s steps(4) infinite, glowpulse 3.4s ease-in-out infinite; left: 50%; top: 26px; margin-left: calc(-7px*var(--s)); }
-.torch { --s: 2.6; width: calc(10px*var(--s)); height: calc(18px*var(--s)); background-image: url(assets/crown_anim_torch.png); background-size: calc(40px*var(--s)) 100%; animation: torchf .45s steps(4) infinite; left: 8px; top: 8px; }
-@keyframes torchf { to { background-position-x: calc(-40px*var(--s)); } }
-.torch.r { left: auto; right: 8px; animation-duration: .52s; }
-.bee { --s: 3; width: calc(8px*var(--s)); height: calc(5px*var(--s)); background-image: url(assets/meadow_anim_bee.png); background-size: calc(16px*var(--s)) 100%; animation: beeflap .3s steps(2) infinite, beefly 7s ease-in-out infinite; top: 30%; }
-@keyframes beeflap { to { background-position-x: calc(-16px*var(--s)); } }
-@keyframes beefly { 0% { left: -30px; top: 30%; } 30% { top: 55%; } 60% { top: 22%; } 100% { left: 104%; top: 46%; } }
-.lantern { --s: 2.6; width: calc(14px*var(--s)); height: calc(24px*var(--s)); background-image: url(assets/meadow_spr_lantern.png); background-size: 100% 100%; right: 14px; top: -4px; transform-origin: 50% 0; animation: sway 3.6s ease-in-out infinite; }
-@keyframes sway { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
-.rain { position: absolute; inset: 0; z-index: 2;
-  background-image: linear-gradient(to bottom, transparent 40%, rgba(142,184,216,.5) 42%, transparent 46%),
-                    linear-gradient(to bottom, transparent 62%, rgba(110,198,255,.35) 64%, transparent 67%);
-  background-size: 3px 90px, 2px 130px; animation: rainfall .6s linear infinite; }
-@keyframes rainfall { to { background-position: -14px 90px, -8px 130px; } }
-.scan { position: absolute; inset: 0; z-index: 2; background: linear-gradient(transparent 96%, rgba(0,229,255,.25) 100%); background-size: 100% 5px; }
-
-/* ============================= FEATURES ============================= */
-#features { padding: 76px 18px; background: url(assets/meadow_bg.png) center 24%/cover; }
-#features::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(9,26,19,.88), rgba(6,18,13,.82) 40%, rgba(13,10,30,.95)); }
-.panel { position: relative; max-width: 620px; margin: 0 auto; border: 4px solid #2e7057; outline: 4px solid rgba(6,18,13,.9); background: rgba(10, 24, 18, .82); padding: 26px 22px; }
-.panel::before, .panel::after { content: ""; position: absolute; width: 12px; height: 12px; background: #6dbb92; }
-.panel::before { top: -8px; left: -8px; } .panel::after { bottom: -8px; right: -8px; }
-.feat { list-style: none; }
-.feat li { padding: 9px 0 9px 26px; position: relative; font-size: 15px; line-height: 1.55; border-bottom: 1px solid rgba(109,187,146,.18); }
-.feat li:last-child { border-bottom: none; }
-.feat li::before { content: ""; position: absolute; left: 4px; top: 15px; width: 9px; height: 9px; background: var(--gold); transform: rotate(45deg); }
-.feat b { color: #6dbb92; }
-.crosser { position: absolute; z-index: 1; }
-.crosser.b1 { animation-duration: 13s; top: 12%; }
-.crosser.b2 { animation-duration: 17s; animation-delay: 5s; top: 78%; }
-.butterfly { --s: 3; width: calc(10px*var(--s)); height: calc(5px*var(--s)); background: url(assets/meadow_anim_butterfly.png) no-repeat; background-size: calc(20px*var(--s)) 100%; animation: bfflap .5s steps(2) infinite, beefly 21s ease-in-out infinite; top: 30%; position: absolute; z-index: 1; }
-@keyframes bfflap { to { background-position-x: calc(-20px*var(--s)); } }
-
-/* ============================= INSTALL ============================= */
-#install { padding: 76px 18px 86px; background: url(assets/ocean_bg.png) center 30%/cover; }
-#install::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(5,16,28,.88), rgba(8,20,34,.8) 45%, rgba(13,10,30,.96)); }
-#install .panel { border-color: #1c6ba0; outline-color: rgba(5,16,28,.9); background: rgba(6, 18, 32, .84); }
-#install .panel::before, #install .panel::after { background: #aee6ff; }
-.step { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid rgba(174,230,255,.16); }
-.step:last-of-type { border-bottom: none; }
-.num { flex: 0 0 40px; height: 40px; display: grid; place-items: center; background: #0d3a60; border: 3px solid #00bfa5; color: var(--teal); font-weight: bold; font-size: 18px; }
-.step p { font-size: 15px; line-height: 1.55; padding-top: 8px; }
-.step b { color: #aee6ff; }
-.dlwrap { text-align: center; margin-top: 26px; }
-.swimmer { position: absolute; z-index: 1; }
-.swimmer.f1 { animation-duration: 16s; top: 16%; }
-.swimmer.f2 { animation-duration: 23s; animation-delay: 7s; top: 85%; transform: scaleX(-1); animation-name: fishflap, swimback; }
-@keyframes swimback { 0% { right: -46px; left: auto; } 100% { right: 104%; left: auto; } }
-
-/* ============================= FOOTER ============================= */
-footer { position: relative; overflow: hidden; background: linear-gradient(#0d0a1e, #1a120a); padding: 46px 18px 60px; text-align: center; }
-.fgear { position: absolute; left: 4%; bottom: 12px; }
-.ftorch { position: absolute; right: 5%; bottom: 12px; }
-footer nav { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin: 10px 0 16px; }
-footer a { color: var(--teal); font-size: 14px; }
-.credit { color: #5a4a7a; font-size: 12px; }
-#ver { color: var(--gold); }
-
-/* reveal on scroll */
-.reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.on { opacity: 1; transform: none; }
-
-@media (max-width: 480px) {
-  #moon { width: 76px; height: 76px; }
-  .scene { height: 130px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; }
-}
+  body {
+    margin: 0; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    background: #0b0e14; color: #e8eef7;
+    font-family: ui-monospace, "Courier New", monospace;
+    text-align: center; padding: 24px; line-height: 1.7;
+  }
+  a { color: #4fa8de; }
+  .box { max-width: 460px; }
+  h1 { font-size: 20px; letter-spacing: 2px; margin-bottom: 14px; }
+  p { color: #97a3b6; font-size: 14px; }
+  .btn {
+    display: inline-block; margin-top: 20px; padding: 12px 22px;
+    background: linear-gradient(180deg, #3fb950, #1f6f33);
+    color: #04120a; font-weight: bold; letter-spacing: 2px; text-decoration: none;
+    border: 2px solid #0d8a2c;
+  }
 </style>
 </head>
 <body>
-
-<!-- ================= HERO: the cosmic gate ================= -->
-<section id="hero">
-  <div class="layer px" id="nebula"></div>
-  <div class="layer px" id="stars1" data-p="0.12"></div>
-  <div class="layer px" id="stars2" data-p="0.28"></div>
-  <div id="moon" class="px" data-p="0.2"></div>
-  <div class="rune px" aria-hidden="true"></div>
-  <div class="shard px" style="left:8%;  top:24%; animation-delay:0s;   --d:1" data-p="0.35"></div>
-  <div class="shard px" style="right:10%; top:38%; width:26px; height:44px; animation-delay:1.4s;" data-p="0.5"></div>
-  <div class="shard px" style="left:16%; top:64%; width:20px; height:33px; animation-delay:2.6s; opacity:.8" data-p="0.6"></div>
-
-  <div class="hero-inner">
-    <h1>QUANTUM<span>MANGA</span></h1>
-    <p class="tag">manga &amp; light novels — inside a living pixel world</p>
-    <div class="island-stack">
-      <a class="btn dl px" href="#">▼&nbsp;DOWNLOAD&nbsp;APK</a>
-      <img class="island px" src="assets/island.png" alt="" width="110" height="64">
-    </div>
-    <p class="meta">Android 7.0+ · free · 6&nbsp;MB · <a class="rel" href="#">all versions</a></p>
+  <div class="box">
+    <h1>QUANTUMMANGA HAS MOVED</h1>
+    <p>
+      Downloads now live on <b>Quantum Apps</b>, one page for every app in the set.
+      You should be redirected automatically.
+    </p>
+    <a class="btn" href="https://tapsatlantia.github.io/#manga">GO TO QUANTUM APPS</a>
+    <p style="margin-top:22px;font-size:12px">
+      Or go straight to the
+      <a href="https://github.com/TapsAtlantia/QuantumManga/releases/latest">latest release</a>.
+    </p>
   </div>
-
-  <div class="ridge px" id="ridgeFar" data-p="0.55"></div>
-  <div class="ridge px" id="ridgeNear" data-p="0.75"></div>
-  <div class="hint"><div class="chev"></div></div>
-</section>
-
-<!-- ================= THE SEVEN WORLDS ================= -->
-<section id="worlds">
-  <h2 class="reveal">SEVEN LIVING WORLDS</h2>
-  <p class="sub reveal">every site gets its own animated realm — this is the real in-app art</p>
-  <div class="grid">
-    <div class="card reveal"><div class="scene px" style="background-image:url(assets/fire_bg.png)">
-      <div class="actor flame px"></div><div class="actor flame r px"></div>
-    </div><div class="label"><b style="color:#ff6b35">MangaFire</b><small>manga</small></div></div>
-
-    <div class="card reveal"><div class="scene px" style="background-image:url(assets/ocean_bg.png)">
-      <div class="actor fish px"></div><div class="actor jelly px"></div>
-    </div><div class="label"><b style="color:#4fc3f7">MangaDex</b><small>manga</small></div></div>
-
-    <div class="card reveal"><div class="scene px" style="background-image:url(assets/grimoire_bg.png)">
-      <div class="actor gear px"></div><div class="actor gear small px"></div>
-    </div><div class="label"><b style="color:#ffd700">NovelUpdates</b><small>light novels</small></div></div>
-
-    <div class="card reveal"><div class="scene px" style="background-image:url(assets/enchant_bg.png)">
-      <div class="actor runecard px"></div>
-    </div><div class="label"><b style="color:#e040fb">Novelous</b><small>light novels</small></div></div>
-
-    <div class="card reveal"><div class="scene px" style="background-image:url(assets/crown_bg.png)">
-      <div class="actor torch px"></div><div class="actor torch r px"></div>
-    </div><div class="label"><b style="color:#d8c8f0">RoyalRoad</b><small>web novels</small></div></div>
-
-    <div class="card reveal"><div class="scene px" style="background-image:url(assets/meadow_bg.png)">
-      <div class="actor bee px"></div><div class="actor lantern px"></div>
-    </div><div class="label"><b style="color:#6dbb92">HoneyFeed</b><small>web novels</small></div></div>
-
-    <div class="card reveal"><div class="scene px" style="background-image:url(assets/cyber_bg.png)">
-      <div class="rain"></div><div class="scan"></div>
-    </div><div class="label"><b style="color:#00e5ff">Archive of Our Own</b><small>fanfic</small></div></div>
-  </div>
-</section>
-
-<!-- ================= FEATURES: the meadow ================= -->
-<section id="features">
-  <div class="butterfly px" aria-hidden="true"></div>
-  <h2 class="reveal" style="position:relative">INSIDE THE APP</h2>
-  <p class="sub reveal" style="position:relative">it doesn't just open pages — it breathes</p>
-  <div class="panel reveal">
-    <ul class="feat">
-      <li><b>Physics-driven pixel drawer</b> — lanterns and chains that actually swing when you open it, then settle on real spring physics</li>
-      <li><b>Parallax worlds</b> — scroll the menu and watch the vista drift in layered depth</li>
-      <li><b>Living details</b> — swimming fish, buzzing bees, sloshing waves, god rays, drifting embers</li>
-      <li><b>Ad &amp; popup blocking</b> built in — no redirects, no popunders, just reading</li>
-      <li><b>Eye-comfort filters</b> — sepia, dark, blue-light modes + text zoom</li>
-      <li><b>Repaintable art</b> — every sprite is a PNG in the repo; open it in a pixel editor and make the app yours</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ================= INSTALL: the ocean ================= -->
-<section id="install">
-  <div class="swimmer f1 fish px" aria-hidden="true"></div>
-  <div class="swimmer f2 fish px" aria-hidden="true"></div>
-  <h2 class="reveal" style="position:relative">BEGIN YOUR QUEST</h2>
-  <p class="sub reveal" style="position:relative">three taps between you and the library</p>
-  <div class="panel reveal">
-    <div class="step"><div class="num">1</div><p>Tap <b>DOWNLOAD APK</b> — the file <b>QuantumManga.apk</b> lands in your downloads</p></div>
-    <div class="step"><div class="num">2</div><p>Open it. Android asks to <b>allow installs from your browser</b> — allow it (one-time, it's safe: you can see this app's full source code below)</p></div>
-    <div class="step"><div class="num">3</div><p>Tap <b>Install</b>, open the app, and pull the drawer from the right edge ✨</p></div>
-    <div class="dlwrap"><a class="btn inline dl px" href="#">▼&nbsp;DOWNLOAD&nbsp;APK</a></div>
-  </div>
-</section>
-
-<!-- ================= FOOTER: the workshop ================= -->
-<footer>
-  <div class="fgear gear px" aria-hidden="true" style="--s:2.4; position:absolute;"></div>
-  <div class="ftorch torch px" aria-hidden="true" style="--s:2.4; position:absolute; left:auto;"></div>
-  <p style="color:var(--dim); font-size:14px">QuantumManga <span id="ver">v1.0.0</span></p>
-  <nav>
-    <a class="repo" href="#">source code</a>
-    <a class="rel" href="#">releases</a>
-    <a href="#hero">back to top</a>
-  </nav>
-  <p class="credit">made with ♥ and far too many pixels</p>
-</footer>
-
-<script>
-(function () {
-  // ---- resolve GitHub links from the Pages URL (works for forks too) ----
-  var user = location.hostname.split(".")[0] || "tapsatlantia";
-  var repo = (location.pathname.split("/")[1] || "QuantumManga");
-  var gh = "https://github.com/" + user + "/" + repo;
-  document.querySelectorAll(".dl").forEach(function (a) {
-    a.href = gh + "/releases/latest/download/QuantumManga.apk";
-  });
-  document.querySelectorAll(".rel").forEach(function (a) { a.href = gh + "/releases"; });
-  document.querySelectorAll(".repo").forEach(function (a) { a.href = gh; });
-
-  // live version badge
-  fetch("https://api.github.com/repos/" + user + "/" + repo + "/releases/latest")
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (j) { if (j && j.tag_name) document.getElementById("ver").textContent = j.tag_name; })
-    .catch(function () {});
-
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // ---- parallax (transform-only, rAF-throttled) ----
-  var layers = [].slice.call(document.querySelectorAll("[data-p]"));
-  var ticking = false;
-  function onScroll() {
-    if (ticking || reduced) return;
-    ticking = true;
-    requestAnimationFrame(function () {
-      var y = window.scrollY || 0;
-      layers.forEach(function (el) {
-        el.style.transform = "translate3d(0," + (y * parseFloat(el.dataset.p)) + "px,0)";
-      });
-      ticking = false;
-    });
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-
-  // ---- reveal on scroll ----
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
-
-  if (reduced) return;
-
-  // ---- fireflies in the hero ----
-  var hero = document.getElementById("hero");
-  for (var i = 0; i < 14; i++) {
-    var f = document.createElement("div");
-    f.className = "fly";
-    var s = 2 + Math.round(Math.random() * 2);
-    f.style.cssText = "width:" + s + "px;height:" + s + "px;background:" +
-      (Math.random() < 0.5 ? "#fff176" : "#00e5d0") +
-      ";left:" + (Math.random() * 100) + "%;top:" + (20 + Math.random() * 70) + "%;" +
-      "animation: fly" + i + " " + (7 + Math.random() * 9) + "s ease-in-out infinite alternate;" +
-      "opacity:" + (0.4 + Math.random() * 0.6);
-    var kf = "@keyframes fly" + i + "{to{transform:translate(" +
-      (Math.random() * 120 - 60) + "px," + (Math.random() * 90 - 45) + "px);opacity:" + (0.2 + Math.random() * 0.5) + "}}";
-    var st = document.createElement("style");
-    st.textContent = kf;
-    document.head.appendChild(st);
-    hero.appendChild(f);
-  }
-
-  // ---- bubbles in the install ocean ----
-  var install = document.getElementById("install");
-  for (var b = 0; b < 12; b++) {
-    var bub = document.createElement("div");
-    bub.className = "fly";
-    var bs = 2 + Math.round(Math.random() * 3);
-    bub.style.cssText = "width:" + bs + "px;height:" + bs + "px;background:rgba(174,230,255," + (0.3 + Math.random() * 0.4) + ");" +
-      "left:" + (Math.random() * 100) + "%;bottom:-10px;" +
-      "animation: bub" + b + " " + (6 + Math.random() * 8) + "s linear " + (Math.random() * 8) + "s infinite";
-    var bkf = "@keyframes bub" + b + "{to{transform:translate(" + (Math.random() * 40 - 20) + "px,-90vh);opacity:0}}";
-    var bst = document.createElement("style");
-    bst.textContent = bkf;
-    document.head.appendChild(bst);
-    install.appendChild(bub);
-  }
-})();
-</script>
+<script>location.replace("https://tapsatlantia.github.io/#manga");</script>
 </body>
 </html>
